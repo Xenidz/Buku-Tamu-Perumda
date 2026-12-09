@@ -1,17 +1,164 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rekap Tamu</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="css/style.css"><script>(function(d){d.className+=" pre";})(document.documentElement)</script></head><body><div id="splash" data-min="1100" aria-hidden="true"><div class="tile sp-tile"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg></div><div class="sp-t">Panel Admin</div><div class="sp-bar"><i></i></div></div><div class="wrap wide">
-<div class="head"><div class="tile"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16M9 9v11"/></svg></div><div><h1>Rekap Tamu</h1></div><div class="nav"><a class="btn ghost sm" href="arsip.html">Arsip</a><button class="btn ghost sm" id="bSet">Pengaturan</button></div></div>
-<div class="card"><div class="seg" id="seg"><button data-m="b" class="on">Sebulan <b id="nb">0</b></button><button data-m="h">Hari ini <b id="nh">0</b></button><button data-m="r">Pilih tanggal</button></div>
-<div class="ctl"><div class="full"><label>Arsip bulan</label><select id="bln"></select></div><div id="rg" hidden><div><label>Dari</label><input type="date" id="f"></div><div><label>Sampai</label><input type="date" id="t"></div></div>
-<div class="g3"><button class="btn dl" id="dlx"><span>Excel</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19h14"/></svg></button><button class="btn dl" id="dlp"><span>PDF</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19h14"/></svg></button></div><button class="btn ghost dl" id="dla"><span>Cadangkan semua bulan (ZIP)</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19h14"/></svg></button></div>
-</div>
-<div class="card"><h1 style="margin-bottom:12px">Ringkasan</h1><div id="st"></div></div>
-<div class="card" style="padding:12px"><div id="emp"></div><div class="tw" id="tw"><table><thead><tr><th>No</th><th>Nama</th><th>Instansi</th><th>Hari / Tanggal</th><th>Waktu</th><th>Nomor HP</th><th>Keperluan</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
-<div class="card qrc"><div id="qr"></div><div style="flex:1"><h1>QR untuk tamu</h1><div class="sub">Cetak dan taruh di meja resepsionis. Tamu yang memindai langsung masuk ke form.</div><button class="btn ghost sm" id="qd" style="margin:0">Simpan QR (PNG)</button></div></div></div>
-<div class="dlg form" id="dEdit"><div><h2>Ubah keperluan</h2><label>Keperluan</label><input id="kep" maxlength="200"><div class="btns"><button class="btn main" id="edOk" style="margin:0">Simpan</button><button class="btn ghost" id="edNo">Batal</button></div></div></div>
-<div class="dlg form" id="dSet"><div><h2>Pengaturan</h2><div class="sub">Dipakai di tanda tangan file Excel dan PDF.</div>
-<label>Diperiksa oleh — jabatan</label><input id="kj"><div class="g2"><div><label>Nama</label><input id="kn"></div><div><label>NIPP</label><input id="kp" inputmode="numeric"></div></div>
-<label>Dibuat oleh — jabatan</label><input id="bj"><div class="g2"><div><label>Nama</label><input id="bn"></div><div><label>NIPP</label><input id="bp" inputmode="numeric"></div></div>
-<label>PIN baru (kosongkan jika tidak diganti)</label><input id="pb" type="password" inputmode="numeric" autocomplete="new-password" placeholder="minimal 4 karakter"><div class="err" id="setE"></div>
-<div class="btns"><button class="btn main" id="setOk" style="margin:0">Simpan</button><button class="btn ghost" id="setNo">Batal</button></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="js/config.js"></script><script src="js/format.js"></script><script src="js/db.js"></script><script src="js/ui.js"></script><script src="js/export.js"></script><script src="js/admin.js"></script></body></html>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#1b8fe0">
+    <title>Rekap Tamu</title>
+    <link rel="icon" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+      (function(d) {
+        d.className += " pre";
+      })(document.documentElement)
+    </script>
+  </head>
+  <body>
+    <div id="splash" data-min="1100" aria-hidden="true">
+      <div class="tile sp-tile">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/>
+          <path d="M9 9h6M9 13h4"/>
+        </svg>
+      </div>
+      <div class="sp-t">Panel Admin</div>
+      <div class="sp-bar"><i></i></div>
+    </div>
+    <div class="wrap wide dash">
+      <div class="head">
+        <div class="tile">
+          <svg viewBox="0 0 24 24">
+            <rect x="4" y="4" width="16" height="16" rx="3"/>
+            <path d="M4 9h16M9 9v11"/>
+          </svg>
+        </div>
+        <div><h1>Rekap Tamu</h1></div>
+        <div class="nav">
+          <a class="btn ghost sm" href="arsip.html">Arsip</a>
+          <button class="btn ghost sm" id="bSet">Pengaturan</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="seg" id="seg">
+          <button data-m="b" class="on">Sebulan <b id="nb">0</b></button>
+          <button data-m="h">Hari ini <b id="nh">0</b></button>
+          <button data-m="r">Pilih tanggal</button>
+        </div>
+        <div class="ctl">
+          <div class="full"><label>Arsip bulan</label><select id="bln"></select></div>
+          <div id="rg" hidden>
+            <div><label>Dari</label><input type="date" id="f"></div>
+            <div><label>Sampai</label><input type="date" id="t"></div>
+          </div>
+          <div class="g3">
+            <button class="btn dl" id="dlx">
+              <span>Excel</span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19h14"/>
+              </svg>
+            </button>
+            <button class="btn dl" id="dlp">
+              <span>PDF</span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19h14"/>
+              </svg>
+            </button>
+          </div>
+          <button class="btn ghost dl" id="dla">
+            <span>Cadangkan semua bulan (ZIP)</span>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19h14"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="card"><h1 style="margin-bottom:12px">Ringkasan</h1><div id="st"></div></div>
+      <div class="card" style="padding:12px">
+        <div id="emp"></div>
+        <div class="tw" id="tw">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Instansi</th>
+                <th>Hari / Tanggal</th>
+                <th>Waktu</th>
+                <th>Nomor HP</th>
+                <th>Keperluan</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tb"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card qrc">
+        <div id="qr"></div>
+        <div style="flex:1">
+          <h1>QR untuk tamu</h1>
+          <div class="sub">Cetak dan taruh di meja resepsionis. Tamu yang memindai langsung masuk ke form.</div>
+          <button class="btn ghost sm" id="qd" style="margin:0">Simpan QR (PNG)</button>
+        </div>
+      </div>
+    </div>
+    <div class="dlg form" id="dEdit">
+      <div>
+        <h2>Ubah data tamu</h2>
+        <label for="kep">Keperluan</label>
+        <input id="kep" maxlength="200">
+        <div class="row2">
+          <div>
+            <label for="edTgl">Tanggal</label>
+            <input id="edTgl" type="date">
+          </div>
+          <div>
+            <label for="edWkt">Waktu</label>
+            <input id="edWkt" type="time">
+          </div>
+        </div>
+        <div class="btns">
+          <button class="btn main" id="edOk" style="margin:0">Simpan</button>
+          <button class="btn ghost" id="edNo">Batal</button>
+        </div>
+      </div>
+    </div>
+    <div class="dlg form" id="dSet">
+      <div>
+        <h2>Pengaturan</h2>
+        <div class="sub">Dipakai di tanda tangan file Excel dan PDF.</div>
+        <label>Diperiksa oleh — jabatan</label>
+        <input id="kj">
+        <div class="g2">
+          <div><label>Nama</label><input id="kn"></div>
+          <div><label>NIPP</label><input id="kp" inputmode="numeric"></div>
+        </div>
+        <label>Dibuat oleh — jabatan</label>
+        <input id="bj">
+        <div class="g2">
+          <div><label>Nama</label><input id="bn"></div>
+          <div><label>NIPP</label><input id="bp" inputmode="numeric"></div>
+        </div>
+        <label>PIN baru (kosongkan jika tidak diganti)</label>
+        <input id="pb" type="password" inputmode="numeric" autocomplete="new-password" placeholder="minimal 4 karakter">
+        <div class="err" id="setE"></div>
+        <div class="btns">
+          <button class="btn main" id="setOk" style="margin:0">Simpan</button>
+          <button class="btn ghost" id="setNo">Batal</button>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/format.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

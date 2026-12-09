@@ -5,3 +5,4 @@
 4. Zip folder → Netlify (perbarui situs yang sama agar alamat/QR tidak berubah).
 5. Buka `/admin.html` → masukkan PIN (awal 123456) → Pengaturan → ganti PIN, atur nama/NIPP/jabatan tanda tangan.
 6. Excel/PDF mengikuti rentang yang dipilih. "Cadangkan semua bulan" = ZIP berisi Excel tiap bulan.
+7. Admin → ikon ✎ di baris tamu → ubah keperluan, tanggal, dan waktu kunjungan. Proyek Supabase yang sudah berjalan: jalankan dulu `supabase/update_ubah_waktu.sql` di SQL Editor.
